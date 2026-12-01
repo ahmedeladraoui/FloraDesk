@@ -90,33 +90,31 @@
       <div class="bg-white border border-stone-200 rounded-xl p-5 space-y-4" id="containerRechrche">
         <div>
           <label class="block text-sm font-medium mb-2">Rechercher des plantes</label>
-          <input type="search" placeholder="Rechercher par nom commun ou scientifique..." id=""
+          <input type="search" placeholder="Rechercher par nom commun ou scientifique..."
             class="RechercherPlantsName w-full border border-stone-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-green-600">
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-sm font-medium mb-2">Filtrer par catégorie</label>
-            <select
-              class="w-full border border-stone-300 rounded-lg p-3 bg-white outline-none focus:ring-2 focus:ring-green-600">
-              <option>Toutes les catégories</option>
-              <option>Plantes d'intérieur</option>
-              <option>Plantes aromatiques</option>
-              <option>Arbres fruitiers</option>
-              <option>Plantes succulentes</option>
+            <select id="Categories"
+              class="selectCategories w-full border border-stone-300 rounded-lg p-3 bg-white outline-none focus:ring-2 focus:ring-green-600">
+              <option value="">Toutes les catégories</option>
             </select>
           </div>
 
           <div>
             <label class="block text-sm font-medium mb-2">Trier par</label>
             <select
-              class="w-full border border-stone-300 rounded-lg p-3 bg-white outline-none focus:ring-2 focus:ring-green-600">
-              <option>Nom (A-Z)</option>
-              <option>Nom (Z-A)</option>
-              <option>Prix (croissant)</option>
-              <option>Prix (décroissant)</option>
-              <option>Stock (croissant)</option>
-              <option>Stock (décroissant)</option>
+             id=""
+              class="trier w-full border border-stone-300 rounded-lg p-3 bg-white outline-none focus:ring-2 focus:ring-green-600">
+              <option value="">TRIER PAR...</option>
+              <option value="A-Z">Nom A-Z</option>
+              <option value="Z-A">Nom Z-A</option>
+              <option value="PrixCroissant">Prix croissant</option>
+              <option value="PrixDecroissant">Prix décroissant</option>
+              <option value="StockCroissant">Stock croissant</option>
+              <option value="StockDecroissant">Stock décroissant</option>
             </select>
           </div>
         </div>
