@@ -9,6 +9,7 @@ export const  afficherData = (data) => {
   }
 }
 
+
 const div = (data) => {
   let article = document.createElement('article')
   article.className = 'bg-white border border-stone-200 rounded-xl p-5'
@@ -16,7 +17,7 @@ const div = (data) => {
   containerPlants.append(article)
 
   let divImg = document.createElement('div')
-  divImg.className = 'h-40 bg-green-100 rounded-lg overflow-hidden'
+  divImg.className = 'h-60 rounded-lg overflow-hidden'
   article.append(divImg)
 
   let img = document.createElement('img')
@@ -56,6 +57,7 @@ const div = (data) => {
   divBody.append(pPrix)
 
   let pStock = document.createElement('p')
+  pStock.className = `${data.quantity >= 5 ? 'bg-green-300 text-green-800' : 'bg-red-300 text-red-800'} w-fit p-1 rounded-xl `
   pStock.textContent = `Quantite: ${data.quantity}`
   divBody.append(pStock)
 
