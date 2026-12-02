@@ -9,19 +9,111 @@
     integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
     crossorigin="anonymous" referrerpolicy="no-referrer">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  
+
 </head>
 
 <body class="bg-stone-50 text-stone-800 font-sans">
 
   <header class="bg-white border-b border-stone-200 px-6 py-4 ">
+
+    <input type="checkbox" id="modal-toggle" class="peer hidden" />
+    <div
+      class="pointer-events-none fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 opacity-0 transition-opacity duration-200 peer-checked:pointer-events-auto peer-checked:opacity-100 sm:items-center sm:p-6">
+
+      <label for="modal-toggle" class="absolute inset-0 cursor-pointer"></label>
+
+      <div
+        class="relative flex max-h-[92dvh] w-full max-w-full flex-col rounded-t-2xl bg-white shadow-xl sm:max-h-[90dvh] sm:max-w-lg sm:rounded-xl">
+
+        <div class="shrink-0 px-4 pt-4 pb-2 sm:px-6 sm:pt-6">
+          <h2 class="text-xl font-bold sm:text-2xl">Entrez les informations de la plante</h2>
+        </div>
+
+        <form id="formPlant" class="flex flex-col gap-4 overflow-y-auto px-4 py-2 sm:gap-5 sm:px-6">
+
+          <input type="text" name="checkId" id="checkId" value="" class="hidden">
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+            <div class="min-w-0">
+              <label for="nom" class="mb-1 block text-sm font-medium">Nom de plant</label>
+              <input type="text" id="nom" name="" 
+                class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base sm:text-sm">
+              <span class=" erreurValidation text-red-500"></span>
+            </div>
+            <div class="min-w-0">
+              <label for="ScientificName" class="mb-1 block text-sm font-medium">Scientific nom de plant</label>
+              <input type="text" id="ScientificName" name="" 
+                class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base sm:text-sm">
+              <span class=" erreurValidation text-red-500"></span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+            <div class="min-w-0">
+              <label class="block text-sm font-medium mb-2">Filtrer par catégorie</label>
+              <select id="categoryPlant"
+                class="selectCategories w-full border border-stone-300 rounded-lg p-3 bg-white outline-none focus:ring-2 focus:ring-green-600">
+                
+              </select>
+              <span class="text-red-500"></span>
+            </div>
+            <div class="min-w-0">
+              <label for="exposition" class="mb-1 block text-sm font-medium">exposition</label>
+              <input type="text" id="exposition" name="" 
+                class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base sm:text-sm">
+              <span class="erreurValidation text-red-500 "></span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+            <div class="min-w-0">
+              <label for="watering" class="mb-1 block text-sm font-medium">watering</label>
+              <input type="text" id="watering" name="" 
+                class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base sm:text-sm">
+              <span class="erreurValidation text-red-500 "></span>
+            </div>
+            <div class="min-w-0">
+              <label for="quantity" class="mb-1 block text-sm font-medium">quantity</label>
+              <input type="number" id="quantity" name="" min="1" 
+                class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base sm:text-sm">
+              <span class="erreurValidation text-red-500 "></span>
+            </div>
+          </div>
+
+          <div class="min-w-0">
+            <label for="Pix" class="mb-1 block text-sm font-medium">Pix</label>
+            <input type="number" id="Prix" min="0" name="Pix"
+              class=" erreurValidation w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base sm:text-sm">
+              <span class="erreurValidation text-red-500 "></span>
+          </div>
+        </form>
+
+        <div
+          class="flex shrink-0 flex-col-reverse gap-2 border-t border-stone-200 px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:flex-row sm:justify-end sm:px-6">
+          <label for="modal-toggle"
+            class="w-full cursor-pointer rounded-lg bg-red-700 px-4 py-2.5 text-center font-medium text-white hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-red-600/60 focus:ring-offset-2 sm:w-auto sm:min-w-28">
+            Cancel
+          </label>
+          <button form="formPlant"
+            class="w-full rounded-lg bg-teal-700 px-4 py-2.5 font-medium text-white hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/60 focus:ring-offset-2 sm:w-auto sm:min-w-28">
+            Enregistrer
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+
     <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center" title="Logo FloraDesk">
         <img src="logo.jpg" alt="Logo FloraDesk" class="h-12 w-auto object-contain" />
       </div>
       <nav class="flex items-center text-sm gap-20">
         <a href="#dashboard" class="text-green-800 font-bold">Tableau de bord</a>
-        <button class="bg-green-200 text-green-800  p-3 rounded-lg">AJouter</button>
+        <label for="modal-toggle"
+          class="inline-block cursor-pointer rounded-lg bg-green-600 px-4 py-2 text-white hover:bg-green-700">
+          Ajouter
+        </label>
       </nav>
     </div>
   </header>
@@ -59,7 +151,8 @@
         <div class="flex flex-wrap w-full gap-2 mt-4">
           <input type="search" placeholder="Rechercher une ville..."
             class="border border-stone-300 w-full rounded-lg p-3 w-4/5 min-w-0 outline-none focus:ring-2 focus:ring-green-600">
-          <button type="button" class="bg-green-800 flex-1 text-white p-4 rounded-lg hover:bg-green-700">Rechercher</button>
+          <button type="button"
+            class="bg-green-800 flex-1 text-white p-4 rounded-lg hover:bg-green-700">Rechercher</button>
         </div>
 
         <div class="bg-stone-100 rounded-lg p-5 mt-5">
@@ -97,7 +190,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-sm font-medium mb-2">Filtrer par catégorie</label>
-            <select id="Categories"
+            <select id=""
               class="selectCategories w-full border border-stone-300 rounded-lg p-3 bg-white outline-none focus:ring-2 focus:ring-green-600">
               <option value="">Toutes les catégories</option>
             </select>
@@ -106,7 +199,6 @@
           <div>
             <label class="block text-sm font-medium mb-2">Trier par</label>
             <select
-             id=""
               class="trier w-full border border-stone-300 rounded-lg p-3 bg-white outline-none focus:ring-2 focus:ring-green-600">
               <option value="">TRIER PAR...</option>
               <option value="A-Z">Nom A-Z</option>
@@ -149,71 +241,6 @@
 
   </main>
 
-
-  <div class=" fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center hidden" id="ajouter">
-    <div class=" bg-white w-full max-w-md p-6 rounded-3xl shadow-xl"> <button id="close-ajourte"
-        class=" bottom-5 bg-red-500 rounded-xl p-1 w-10 text-white cursor-pointer">X</button>
-      <h2 class="text-2xl font-bold mb-4">entre les information de plant</h2>
-      <form id="formPlant" class="flex flex-col gap-5 ">
-
-        <input type="text" name="checkId" id="checkId" value="" class="hidden">
-        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-          <div>
-            <label for="nom" class="mb-1 block text-sm font-medium">Nom de plant</label>
-            <input type="text" id="nom" name="" required
-              class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 ">
-            <span class="text-red-500"></span>
-          </div>
-          <div>
-            <label for="ScientificName" class="mb-1 block text-sm font-medium">Scientific nom de plant</label>
-            <input type="text" id="ScientificName" name="" required
-              class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2  ">
-            <span class="text-red-500"></span>
-          </div>
-        </div>
-        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-          <div>
-            <label for="Category" class="mb-1 block text-sm font-medium">Category</label>
-            <input type="text" id="Category" name="" required
-              class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 ">
-            <span class="text-red-500"></span>
-          </div>
-          <div>
-            <label for="exposition" class="mb-1 block text-sm font-medium">exposition</label>
-            <input type="text" id="exposition" name="" required
-              class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2  ">
-            <span class="text-red-500"></span>
-          </div>
-        </div>
-        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-          <div>
-            <label for="watering" class="mb-1 block text-sm font-medium">watering</label>
-            <input type="text" id="watering" name="" required
-              class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 ">
-            <span class="text-red-500"></span>
-          </div>
-          <div>
-            <label for="quantity" class="mb-1 block text-sm font-medium">quantity</label>
-            <input type="number" id="quantity" name="" min="1" required
-              class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2  ">
-            <span class="text-red-500"></span>
-          </div>
-        </div>
-
-        <div>
-          <label for="Pix" class="mb-1 block text-sm font-medium">Pix</label>
-          <input type="number" id="Pix" min="0" name="Pix"
-            class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2">
-        </div>
-        <button type="button"
-          class="w-full rounded-lg bg-teal-700 px-4 py-2.5 font-medium text-white hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600/60 focus:ring-offset-2 dark:focus:ring-offset-stone-800">Enregistrer</button>
-        <button type="button"
-          class="w-full rounded-lg bg-red-700 px-4 py-2.5 font-medium text-white hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-red-600/60 focus:ring-offset-2 dark:focus:ring-offset-stone-800">Annuler</button>
-
-      </form>
-    </div>
-
-  </div>
   <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
   <script src="js/main.js" type="module"></script>
 </body>
