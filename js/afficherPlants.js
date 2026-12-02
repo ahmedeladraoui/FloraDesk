@@ -66,11 +66,11 @@ const div = (data) => {
   article.append(divActions)
 
   let buttonSupprimer = document.createElement('button')
-  buttonSupprimer.className = 'bg-red-800 px-3 py-2 text-red-100 rounded-lg'
+  buttonSupprimer.className = 'supprimerPlant bg-red-800 px-3 py-2 text-red-100 rounded-lg'
   buttonSupprimer.textContent = 'Supprimer'
   buttonSupprimer.setAttribute('type', 'button')
   let iconSupprimer = document.createElement('i')
-  iconSupprimer.className = 'fa-solid fa-trash ml-1'
+  iconSupprimer.className = 'supprimerPlant fa-solid fa-trash ml-1'
   buttonSupprimer.append(iconSupprimer)
   divActions.append(buttonSupprimer)
 
