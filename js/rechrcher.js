@@ -51,15 +51,15 @@ const triPlants = (event, plants) => {
         let tri = plants.sort((a, b) => b.quantity - a.quantity)
         console.log("prix",tri)
         afficherData(tri)
+    }else if(plantTarget == ''){
+        afficherData(plants)
     }
 }
 
 export const eventRechrche = (plants) => {
     document.getElementById('containerRechrche').addEventListener('input', event => {
         if (event.target.classList.contains('RechercherPlantsName')) rechrcherName(event, plants)
-
         if (event.target.classList.contains('selectCategories')) rechrcherCategory(event, plants)
-
         if (event.target.classList.contains('trier')) triPlants(event, plants)
     })
 }
