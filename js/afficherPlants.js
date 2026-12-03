@@ -1,3 +1,4 @@
+import { kpis } from "./kpis.js"
 export const containerPlants = document.getElementById('containerPlant')
 export const  afficherData = (data) => {
   containerPlants.textContent = ''
@@ -5,6 +6,7 @@ export const  afficherData = (data) => {
     data.forEach(plant => {
       containerPlants.append(div(plant))
     })
+    kpis(data)
     return
   }
 }
@@ -74,12 +76,12 @@ const div = (data) => {
   buttonSupprimer.append(iconSupprimer)
   divActions.append(buttonSupprimer)
 
-  let buttonModifier = document.createElement('button')
-  buttonModifier.className = 'bg-green-800 px-3 py-2 text-green-100 rounded-lg'
+  let buttonModifier = document.createElement('label')
+  buttonModifier.className = 'modifyPlant bg-green-800 px-3 py-2 text-green-100 rounded-lg cursor-pointer'
   buttonModifier.textContent = 'Modifier'
-  buttonModifier.setAttribute('type', 'button')
+  buttonModifier.setAttribute('for','modal-toggle')
   let iconModifier = document.createElement('i')
-  iconModifier.className = 'fa-regular fa-pen-to-square ml-1'
+  iconModifier.className = 'modifyPlant fa-regular fa-pen-to-square ml-1'
   buttonModifier.append(iconModifier)
   divActions.append(buttonModifier)
 

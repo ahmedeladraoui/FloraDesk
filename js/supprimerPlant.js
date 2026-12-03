@@ -1,5 +1,5 @@
 import { afficherData } from "./afficherPlants.js"
-export const supprimerPlant = async (event, data) => {
+export const supprimerPlant = async (event, plants) => {
     let confirmation = await swal({
         title: "Etes-vous sur ?",
         text: "Voulez-vous vraiment supprimer cette plant ?",
@@ -8,10 +8,12 @@ export const supprimerPlant = async (event, data) => {
     })
     if (confirmation) {
         let plantTarget = event.target.closest('[id]').id
-        let plantFound = data.findIndex(plant => plant.id == plantTarget)
+        let plantFound = plants.findIndex(plant => plant.id == plantTarget)
+        console.log("id=>",plantTarget)
+        console.log("index=> ",plantFound)
         if (plantFound !== -1) {
-            data.splice(plantFound, 1)
-            afficherData(data)
+            plants.splice(plantFound, 1)
+            afficherData(plants)
         }
     }
 }
