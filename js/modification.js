@@ -42,8 +42,8 @@ export const moddiferPlants = (event, plants) => {
         plantFound.category = categoryPlant
         plantFound.exposition = exposition
         plantFound.watering = watering
-        plantFound.quantity = quantity
-        plantFound.price = prix
+        plantFound.quantity = Number(quantity)
+        plantFound.price = Number(prix)
         console.log("plants after modify: ",plants)
         afficherData(plants)
         formPlant.reset()

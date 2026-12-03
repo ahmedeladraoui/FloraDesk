@@ -1,5 +1,5 @@
 export const kpis = (plants)=>{
-    let countPlants = plants.reduce((acc)=>acc+1,0)
+    let countPlants = plants.filter(plant=>plant.quantity > 0).reduce((acc)=>acc+1,0)
     document.getElementById('nombrePlants').textContent = countPlants
 
     let totaleStock = plants.filter(plant=>plant.quantity > 0).reduce((acc,value)=>acc + value.quantity,0)
