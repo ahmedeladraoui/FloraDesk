@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="div1">div1</div>
+    <input id="div2" value="div23333">
+    <div id="div3">div3</div>
+    <script>
+        let div3 = document.getElementById('div3')
+        console.log(div3)
+        console.log('beofre dive 3=> ',div3.previousElementSibling.value)
+    </script>
+</body>
+</html>
+
+const getData = async () => {
+    try {
+        const res = await fetch('./data/plants.json')
+        const data = await res.json()
+
+        plants = data.plants
+
+        console.log(plants)
+        kpis(plants)
+        remplirSelectCategory(plants)
+        afficherData(plants)
+        eventRechrche(plants)
+        containerPlantsEvent(plants)
+
+        formPlant.addEventListener('submit', event => {
+            if (formPlant.checkId.value == '') {
+                console.log(formPlant.checkId.value)
+                console.log('ajouter')
+                ajouterPlants(event, plants)
+            }
+            if (formPlant.checkId.value !== '') {
+                console.log('mdf')
+                moddiferPlants(event, plants)
+            }
+        })
+    }catch(err){
+        let p = document.createElement('p')
+        p.textContent = "Il y a une erreur!"
+        containerPlants.append(p)
+    }
+}

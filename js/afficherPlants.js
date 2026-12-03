@@ -2,6 +2,7 @@ import { kpis } from "./kpis.js"
 export const containerPlants = document.getElementById('containerPlant')
 export const  afficherData = (data) => {
   containerPlants.textContent = ''
+  document.getElementById('spiner').classList.add('hidden')
   if (data.length > 0) {
     data.forEach(plant => {
       containerPlants.append(div(plant))
