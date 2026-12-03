@@ -31,13 +31,13 @@ export const ajouterPlants = (event, plants) => {
 }
 
 
-const formIsValid = (nomPlant, scientificName, exposition, watering, prix, quantity) => {
-    let isNamePlant = /^[a-zA-Z]/.test(nomPlant)
-    let isScientificName = /^[a-zA-Z]/.test(scientificName)
-    let isExposition = /^[a-zA-Z]/.test(exposition)
-    let isWatering = /^[a-zA-Z]/.test(watering)
-    let isPrix = /^\d+(\.\d+)?$/.test(prix)
-    let isQuantity = /^\d+$/.test(quantity)
+export const formIsValid = (nomPlantValid, scientificNameValid, expositionValid, wateringValid, prixValid, quantityValid) => {
+    let isNamePlant = /^[a-zA-Z]/.test(nomPlantValid)
+    let isScientificName = /^[a-zA-Z]/.test(scientificNameValid)
+    let isExposition = /^[a-zA-Z]/.test(expositionValid)
+    let isWatering = /^[a-zA-Z]/.test(wateringValid)
+    let isPrix = /^\d+(\.\d+)?$/.test(prixValid)
+    let isQuantity = /^\d+$/.test(quantityValid)
     let isValid = true
 
     if (!isNamePlant) {

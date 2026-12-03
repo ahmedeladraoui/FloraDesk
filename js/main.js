@@ -3,15 +3,19 @@ import { eventRechrche } from "./rechrcher.js"
 import { containerPlants } from "./afficherPlants.js"
 import { supprimerPlant } from "./supprimerPlant.js"
 import { ajouterPlants } from "./ajouterPlant.js"
+import { moddiferPlants } from "./modification.js"
+import { remplirFormModify } from "./modification.js"
+import { kpis } from "./kpis.js"
 export const formPlant = document.forms.formPlant
 let plants = []
 
 
-const containerPlantsEvent = (data) => {
+const containerPlantsEvent = (plants) => {
     containerPlants.addEventListener('click', event => {
-        if (event.target.classList.contains('supprimerPlant')) {
-            supprimerPlant(event, data)
-        }
+        if (event.target.classList.contains('supprimerPlant')) supprimerPlant(event, plants)
+        
+
+        if(event.target.classList.contains('modifyPlant'))  remplirFormModify(plants)
     })
 }
 const getData = async () => {
@@ -19,12 +23,25 @@ const getData = async () => {
     const data = await res.json()
 
     plants = data.plants
+
     console.log(plants)
+    kpis(plants)
     remplirSelectCategory(plants)
     afficherData(plants)
     eventRechrche(plants)
     containerPlantsEvent(plants)
-    formPlant.addEventListener('submit',event=>ajouterPlants(event,plants))
+
+    formPlant.addEventListener('submit',event=>{
+        if(formPlant.checkId.value == ''){
+            console.log(formPlant.checkId.value)
+            console.log('ajouter')
+            ajouterPlants(event,plants)
+        }
+        if(formPlant.checkId.value !== ''){
+            console.log('mdf')
+            moddiferPlants(event,plants)
+        }
+    })
 }
 
 const remplirSelectCategory = (plants) => {
@@ -44,12 +61,5 @@ const remplirSelectCategory = (plants) => {
     })
 }
 
-
-// document.getElementById('close-modal').addEventListener('click',()=>{
-//     document.getElementById('my_modal_5').classList.add('hidden')
-// })
-// document.getElementById('show-modal').addEventListener('click',()=>{
-//     document.getElementById('my_modal_5').classList.remove('hidden')
-// })
 
 getData()

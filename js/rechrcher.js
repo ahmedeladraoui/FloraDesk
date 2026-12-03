@@ -1,5 +1,4 @@
-import { afficherData } from "./afficherPlants.js"
-import { containerPlants } from "./afficherPlants.js"
+import { afficherData, containerPlants } from "./afficherPlants.js"
 const plantNotFound = () => {
     containerPlants.textContent = ''
     let p = document.createElement('p')
