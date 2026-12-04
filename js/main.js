@@ -4,9 +4,6 @@ import { supprimerPlant } from "./supprimerPlant.js"
 import { ajouterPlants } from "./ajouterPlant.js"
 import { moddiferPlants, remplirFormModify } from "./modification.js"
 import { kpis } from "./kpis.js"
-// let meteo = await getVille()
-// console.log("meteo=> ",meteo.latitude)
-// console.log("meteo=> ",meteo.longitude)
 
 
 export const formPlant = document.forms.formPlant
@@ -25,8 +22,14 @@ const getData = async () => {
         const data = await res.json()
 
         plants = data.plants
+        // console.log('plants=> ',plants)
+        if (localStorage.getItem('plants') !== null) {
+            plants = JSON.parse(localStorage.getItem('plants'))
+            console.log('plants=>>',plants)
+        } else if(localStorage.getItem('plants') === null){
+            localStorage.setItem('plants',JSON.stringify(plants))
+        }
 
-        console.log(plants)
         kpis(plants)
         remplirSelectCategory(plants)
         afficherData(plants)
