@@ -48,7 +48,7 @@ FloraDesk/
 ├── data/
 │   └── plants.json        # Jeu de données initial des plantes
 └── js/
-    ├── main.js            # Point d’entrée, chargement des données et événements
+    ├── main.js            # Point d’entrée, chargement des dos nnéeet événements
     ├── afficherPlants.js  # Affichage dynamique des cartes de plantes
     ├── ajouterPlant.js    # Ajout d’une plante et validation du formulaire
     ├── modification.js    # Modification d’une plante existante
@@ -69,6 +69,8 @@ Comme le projet utilise les Modules ES (`type="module"`) et `fetch('./data/plant
    git clone https://github.com/ahmedeladraoui/FloraDesk.git
    cd FloraDesk
    ```
+  Démo en ligne : https://ahmedeladraoui.github.io/FloraDesk/
+  Dépôt GitHub : https://github.com/ahmedeladraoui/FloraDesk.git
 
 2. **Lancer avec VS Code Live Server**
    - Ouvrir le dossier `FloraDesk` dans **Visual Studio Code**.
