@@ -1,6 +1,7 @@
 import { formPlant } from "./main.js";
 import { formIsValid } from "./ajouterPlant.js";
 import { afficherData } from "./afficherPlants.js";
+import { kpis } from "./kpis.js";
 
 let plantTarget;
 export const remplirFormModify = (plants) => {
@@ -45,7 +46,9 @@ export const moddiferPlants = (event, plants) => {
         plantFound.quantity = Number(quantity)
         plantFound.price = Number(prix)
         console.log("plants after modify: ",plants)
+        localStorage.setItem('plants',JSON.stringify(plants))
         afficherData(plants)
+        kpis(plants)
         formPlant.reset()
         formPlant.checkId.value = ''
     }

@@ -3,12 +3,15 @@ export const containerPlants = document.getElementById('containerPlant')
 export const  afficherData = (data) => {
   containerPlants.textContent = ''
   document.getElementById('spiner').classList.add('hidden')
+  console.log('the data affichage=> ',data.length)
   if (data.length > 0) {
     data.forEach(plant => {
       containerPlants.append(div(plant))
     })
-    kpis(data)
     return
+  }else{
+    console.log('there is no data!!!')
+    
   }
 }
 
