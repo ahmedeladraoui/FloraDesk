@@ -9,13 +9,14 @@ document.getElementById('buttonRechercherVille').addEventListener('click', async
     await getMeteo(nomVille)
 })
 
-const notFound = (text = '') => {
+const notFound = () => {
     containerMeteo.previousElementSibling.classList.remove('hidden')
-
     containerMeteo.classList.add('hidden')
 }
 const getVille = async (nomVille) => {
     try {
+        document.getElementById('spinerMeteo').classList.remove('hidden')
+        document.getElementById('informationMetemo').classList.add('hidden')
         const res = await axios(`https://geocoding-api.open-meteo.com/v1/search?name=${nomVille}&count=1&language=en&format=json`)
         const data = await res.data.results
 
@@ -32,14 +33,17 @@ const getMeteo = async (nomVille) => {
         const latitude = positionVille.latitude
         const longtitude = positionVille.longitude
 
+
         const res = await axios(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longtitude}&current=temperature_2m,rain,wind_speed_10m,precipitation_probability`)
         const data = await res.data
 
+        
 
         if (data) {
             containerMeteo.previousElementSibling.classList.add('hidden')
+            document.getElementById('informationMetemo').classList.remove('hidden')
             containerMeteo.classList.remove('hidden')
-
+            document.getElementById('spinerMeteo').classList.add('hidden')
             conseils = []
             conseilContainer.textContent = ''
             console.log("after empty=> ", conseils)
@@ -72,7 +76,6 @@ const getMeteo = async (nomVille) => {
             }
         }
     } catch (erreur) {
-
         notFound()
     }
 }

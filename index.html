@@ -155,25 +155,36 @@
           <button type="button" id="buttonRechercherVille"
             class="bg-green-800 flex-1 text-white p-4 rounded-lg hover:bg-green-700">Rechercher</button>
         </div>
+
+
+
         <p class="text-red-600 hidden text-xl">Aucun Resultat 😢</p>
         <div id="containerMeteo">
 
-          <div class="bg-stone-100 rounded-lg p-5 mt-5">
-            <p class="text-sm text-stone-500">Ville : <span class="font-bold text-stone-800" id="villeMeteo">—</span>
-            </p>
-            <h2 class="text-6xl font-bold text-stone-400 mt-3" id="temperature">--°C</h2>
-            <div id="conseilContainer"></div>
 
-            <div class="grid grid-cols-2 gap-4 mt-5">
-              <div>
-                <p class="text-sm text-stone-500">Vent</p>
-                <p class="font-medium" id="vent">-- km/h</p>
-              </div>
-              <div>
-                <p class="text-sm text-stone-500">Précipitations</p>
-                <p class="font-medium" id="rain">-- mm</p>
+          <div class="bg-stone-100 rounded-lg p-5 mt-5">
+            <div class="flex w-full justify-center align-center hidden" id="spinerMeteo">
+              <div class="w-20 h-20 border-4 border-gray-300 border-t-green-600 rounded-full animate-spin "></div>
+            </div>
+
+            <div id="informationMetemo">
+              <p class="text-sm text-stone-500">Ville : <span class="font-bold text-stone-800" id="villeMeteo">—</span>
+              </p>
+              <h2 class="text-6xl font-bold text-stone-400 mt-3" id="temperature">--°C</h2>
+              <div id="conseilContainer"></div>
+
+              <div class="grid grid-cols-2 gap-4 mt-5">
+                <div>
+                  <p class="text-sm text-stone-500">Vent</p>
+                  <p class="font-medium" id="vent">-- km/h</p>
+                </div>
+                <div>
+                  <p class="text-sm text-stone-500">Précipitations</p>
+                  <p class="font-medium" id="rain">-- mm</p>
+                </div>
               </div>
             </div>
+
           </div>
         </div>
       </section>
