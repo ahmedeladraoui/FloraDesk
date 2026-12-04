@@ -45,8 +45,12 @@ export const moddiferPlants = (event, plants) => {
         plantFound.watering = watering
         plantFound.quantity = Number(quantity)
         plantFound.price = Number(prix)
-        console.log("plants after modify: ",plants)
-        localStorage.setItem('plants',JSON.stringify(plants))
+        console.log("plants after modify: ", plants)
+        localStorage.setItem('plants', JSON.stringify(plants))
+        swal({
+            title: "Modifier avec succes",
+            icon: "success"
+        })
         afficherData(plants)
         kpis(plants)
         formPlant.reset()

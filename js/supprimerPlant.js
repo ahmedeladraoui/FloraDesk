@@ -8,6 +8,10 @@ export const supprimerPlant = async (event, plants) => {
         buttons: ["Annuler", "Confirmer"]
     })
     if (confirmation) {
+        swal({
+            title: "Supprimer avec succes",
+            icon: "success"
+        })
         let plantTarget = event.target.closest('[id]').id
         let plantFound = plants.findIndex(plant => plant.id == plantTarget)
         console.log("id=>",plantTarget)
