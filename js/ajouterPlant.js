@@ -1,5 +1,6 @@
 import { formPlant } from "./main.js"
 import { afficherData } from "./afficherPlants.js"
+import { kpis } from "./kpis.js"
 
 export const ajouterPlants = (event, plants) => {
     event.preventDefault()
@@ -25,7 +26,9 @@ export const ajouterPlants = (event, plants) => {
             image: "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
         }
         plants.push(newPlant)
+        localStorage.setItem('plants',JSON.stringify(plants))
         afficherData(plants)
+        kpis(plants)
         formPlant.reset()
     }
 }
