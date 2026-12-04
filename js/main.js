@@ -70,5 +70,9 @@ const remplirSelectCategory = (plants) => {
     })
 }
 
+document.getElementById('annuler').addEventListener('click',()=>{
+    formPlant.reset()
+})
+
 
 getData()
