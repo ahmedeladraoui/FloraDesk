@@ -16,44 +16,7 @@ const containerPlantsEvent = (plants) => {
         if (event.target.classList.contains('modifyPlant')) remplirFormModify(plants)
     })
 }
-const getData = async () => {
-    try {
-        const res = await fetch('./data/plants.json')
-        const data = await res.json()
 
-        plants = data.plants
-        // console.log('plants=> ',plants)
-        if (localStorage.getItem('plants') !== null) {
-            plants = JSON.parse(localStorage.getItem('plants'))
-            console.log('plants=>>',plants)
-        } else if(localStorage.getItem('plants') === null){
-            localStorage.setItem('plants',JSON.stringify(plants))
-        }
-
-        kpis(plants)
-        remplirSelectCategory(plants)
-        afficherData(plants)
-        eventRechrche(plants)
-        containerPlantsEvent(plants)
-
-        formPlant.addEventListener('submit', event => {
-            if (formPlant.checkId.value == '') {
-                console.log(formPlant.checkId.value)
-                console.log('ajouter')
-                ajouterPlants(event, plants)
-            }
-            if (formPlant.checkId.value !== '') {
-                console.log('mdf')
-                moddiferPlants(event, plants)
-            }
-        })
-    } catch (err) {
-        document.getElementById('spiner').classList.add('hidden')
-        let p = document.createElement('p')
-        p.textContent = "Il y a une erreur!"
-        containerPlants.append(p)
-    }
-}
 
 const remplirSelectCategory = (plants) => {
     let containerCategories = document.querySelectorAll('.selectCategories')
@@ -70,9 +33,43 @@ const remplirSelectCategory = (plants) => {
     })
 }
 
-document.getElementById('annuler').addEventListener('click',()=>{
+document.getElementById('annuler').addEventListener('click', () => {
     formPlant.reset()
 })
 
+try {
+    const res = await fetch('./data/plants.json')
+    const data = await res.json()
 
-getData()
+    plants = data.plants
+    // console.log('plants=> ',plants)
+    if (localStorage.getItem('plants') !== null) {
+        plants = JSON.parse(localStorage.getItem('plants'))
+        console.log('plants=>>', plants)
+    } else if (localStorage.getItem('plants') === null) {
+        localStorage.setItem('plants', JSON.stringify(plants))
+    }
+
+    kpis(plants)
+    remplirSelectCategory(plants)
+    afficherData(plants)
+    eventRechrche(plants)
+    containerPlantsEvent(plants)
+
+    formPlant.addEventListener('submit', event => {
+        if (formPlant.checkId.value == '') {
+            console.log(formPlant.checkId.value)
+            console.log('ajouter')
+            ajouterPlants(event, plants)
+        }
+        if (formPlant.checkId.value !== '') {
+            console.log('mdf')
+            moddiferPlants(event, plants)
+        }
+    })
+} catch (err) {
+    document.getElementById('spiner').classList.add('hidden')
+    let p = document.createElement('p')
+    p.textContent = "Il y a une erreur!"
+    containerPlants.append(p)
+}
