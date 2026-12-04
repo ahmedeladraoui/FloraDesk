@@ -39,7 +39,7 @@ export const formIsValid = (nomPlantValid, scientificNameValid, expositionValid,
     let isScientificName = /^[a-zA-Z]/.test(scientificNameValid)
     let isExposition = /^[a-zA-Z]/.test(expositionValid)
     let isWatering = /^[a-zA-Z]/.test(wateringValid)
-    let isPrix = /^\d+(\.\d+)?$/.test(prixValid)
+    let isPrix = /^[0-9]+(\.[0-9]+)?$/.test(prixValid) && Number(prixValid) > 0
     let isQuantity = /^\d+$/.test(quantityValid)
     let isValid = true
 
