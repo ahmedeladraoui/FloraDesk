@@ -4,6 +4,7 @@ import { supprimerPlant } from "./supprimerPlant.js"
 import { ajouterPlants } from "./ajouterPlant.js"
 import { moddiferPlants, remplirFormModify } from "./modification.js"
 import { kpis } from "./kpis.js"
+import { eventMeteo } from "./meteo.js"
 
 
 export const formPlant = document.forms.formPlant
@@ -55,7 +56,7 @@ try {
     afficherData(plants)
     eventRechrche(plants)
     containerPlantsEvent(plants)
-
+    eventMeteo()
     formPlant.addEventListener('submit', event => {
         if (formPlant.checkId.value == '') {
             console.log(formPlant.checkId.value)
