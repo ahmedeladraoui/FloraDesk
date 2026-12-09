@@ -1,5 +1,5 @@
 import { afficherData, containerPlants } from "./afficherPlants.js"
-import { eventRechrche } from "./rechrcher.js"
+import { eventRechrche } from "./rechercher.js"
 import { supprimerPlant } from "./supprimerPlant.js"
 import { ajouterPlants } from "./ajouterPlant.js"
 import { moddiferPlants, remplirFormModify } from "./modification.js"
