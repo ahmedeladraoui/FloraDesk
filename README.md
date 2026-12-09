@@ -69,8 +69,7 @@ Comme le projet utilise les Modules ES (`type="module"`) et `fetch('./data/plant
    git clone https://github.com/ahmedeladraoui/FloraDesk.git
    cd FloraDesk
    ```
-  Démo en ligne : https://ahmedeladraoui.github.io/FloraDesk/
-  Dépôt GitHub : https://github.com/ahmedeladraoui/FloraDesk.git
+  
 
 2. **Lancer avec VS Code Live Server**
    - Ouvrir le dossier `FloraDesk` dans **Visual Studio Code**.
@@ -79,6 +78,7 @@ Comme le projet utilise les Modules ES (`type="module"`) et `fetch('./data/plant
 
 3. Le projet s’ouvrira automatiquement dans votre navigateur (ex. `http://127.0.0.1:5500`).
 
+4. Démo en ligne : https://ahmedeladraoui.github.io/FloraDesk/
 ---
 
 ## Remarque
